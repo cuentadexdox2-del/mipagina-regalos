@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elige tu regalo favorito 💝</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #fdecef;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      margin: 20px 10px;
+    }
+
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 12px;
+      cursor: pointer;
+      border: 4px solid transparent;
+      transition: transform 0.2s, border 0.2s;
+    }
+
+    img:hover {
+      transform: scale(1.05);
+      border: 4px solid #ff6fa5;
+    }
+
+    .mensaje {
+      font-weight: bold;
+      color: #d6336c;
+      margin: 20px;
+      white-space: pre-line;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 6px;
+      margin-top: 5px;
+    }
+
+    button {
+      margin: 10px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>💖 Elige el que más te guste 💖</h1>
+
+<div class="galeria">
+  <img src="https://i.pinimg.com/736x/5d/71/f0/5d71f0403515b38efe2d74593c2af7ee.jpg"
+       onclick="elegir('Caja de rosas rosadas $12.00')">
+
+  <img src="https://i.pinimg.com/736x/54/d5/39/54d5392ac942685fe0435dabb0f4ff04.jpg"
+       onclick="elegir('Corazón con rosas y chocolates $22.00')">
+
+  <img src="https://i.pinimg.com/474x/df/3d/dd/df3ddd2a221c28397b3d6b855d983a0d.jpg"
+       onclick="elegir('Ramo de rosas grande $21.00')">
+
+<img src="https://i.pinimg.com/736x/8c/eb/f8/8cebf8226d3d87cc961b833df142bdd1.jpg"
+       onclick="elegir('cesta de rosas grande $14.00')">
+<img src="https://i.pinimg.com/736x/30/6b/ce/306bced1a6da50a4162c01fadd8c5699.jpg"
+       onclick="elegir('corazon de rosas mediano $16.00')">
+<img src="https://i.pinimg.com/736x/ea/45/51/ea45510c60b011328bfbb434f9ba1c3d.jpg"
+       onclick="elegir('ramo de rosas pequeño $13.00')">
+<img src="https://i.pinimg.com/736x/86/6d/2d/866d2d67468f31f1729a5e55b33d7a83.jpg"
+       onclick="elegir('corazon de rosas pequeño y chocolate $12.00')">
+</div>
+
+<h2>📋 Detalles de entrega</h2>
+
+<div style="max-width:500px; margin:auto; text-align:left; background:#fff; padding:15px; border-radius:12px;">
+
+  <label>🎨 Color:</label>
+  <select id="color">
+    <option value="">Seleccione un color</option>
+    <option>Azul puro</option>
+    <option>Rosado puro</option>
+    <option>Rosado palo</option>
+    <option>Rojo vino</option>
+    <option>Amarillo luminoso</option>
+    <option>Motado</option>
+  </select>
+
+  <label>📅 Fecha de entrega:</label>
+  <input type="date" id="fecha">
+
+  <label>⏰ Hora de entrega:</label>
+  <input type="time" id="hora">
+
+  <label>📍 Lugar de entrega:</label>
+  <select id="lugar">
+    <option value="">Seleccione un lugar</option>
+    <option>Terminal</option>
+    <option>Parque Demóstenes Arosemena</option>
+    <option>Estadio Omar Torrijos Herrera</option>
+  </select>
+
+  <label>
+    <input type="checkbox" id="personalizado">
+    📦 Lugar personalizado (costo extra)
+  </label>
+
+  <p id="avisoExtra" style="display:none; color:#c92a2a; font-weight:bold;">
+    ⚠️ El lugar personalizado tiene un costo extra pendiente de revisión
+  </p>
+</div>
+
+<div class="mensaje" id="mensaje"></div>
+
+<button style="background:#25D366; color:white;" onclick="enviarWhatsApp()">
+📲 Enviar pedido por WhatsApp
+</button>
+
+<button style="background:#4267B2; color:white;" onclick="guardarPedido()">
+📝 Guardar pedido
+</button>
+
+<script>
+  let regaloElegido = "";
+
+  function elegir(opcion) {
+    regaloElegido = opcion;
+    mostrarMensaje();
+  }
+
+  function mostrarMensaje() {
+    const color = document.getElementById("color").value;
+    const fecha = document.getElementById("fecha").value;
+    const hora = document.getElementById("hora").value;
+    const lugar = document.getElementById("lugar").value;
+    const personalizado = document.getElementById("personalizado").checked;
+
+    let mensaje = "🎁 PEDIDO\n";
+    mensaje += "Regalo: " + regaloElegido;
+
+    if (color) mensaje += "\n🎨 Color: " + color;
+    if (fecha) mensaje += "\n📅 Fecha: " + fecha;
+    if (hora) mensaje += "\n⏰ Hora: " + hora;
+    if (lugar) mensaje += "\n📍 Lugar: " + lugar;
+
+    if (personalizado) {
+      mensaje += "\n⚠️ Lugar personalizado (costo extra pendiente de revisión)";
+      document.getElementById("avisoExtra").style.display = "block";
+    } else {
+      document.getElementById("avisoExtra").style.display = "none";
+    }
+
+    document.getElementById("mensaje").innerText = mensaje;
+  }
+
+  document.querySelectorAll("select, input").forEach(el => {
+    el.addEventListener("change", mostrarMensaje);
+  });
+
+  // 📲 WHATSAPP
+  function enviarWhatsApp() {
+    const texto = document.getElementById("mensaje").innerText;
+    const telefono = "50769849494";
+    const url = "https://wa.me/" + telefono + "?text=" + encodeURIComponent(texto);
+    window.open(url, "_blank");
+  }
+
+  // 📝 GOOGLE FORMS
+  function guardarPedido() {
+    const formURL = "PEGA_AQUI_TU_LINK_DE_GOOGLE_FORMS";
+
+    const data = new FormData();
+    data.append("entry.1111111111", regaloElegido);
+    data.append("entry.2222222222", document.getElementById("color").value);
+    data.append("entry.3333333333", document.getElementById("fecha").value);
+    data.append("entry.4444444444", document.getElementById("hora").value);
+    data.append("entry.5555555555", document.getElementById("lugar").value);
+    data.append("entry.6666666666", document.getElementById("personalizado").checked ? "Sí" : "No");
+
+    fetch(formURL, {
+      method: "POST",
+      mode: "no-cors",
+      body: data
+    });
+
+    alert("✅ Pedido guardado correctamente");
+  }
+</script>
+
+</body>
+</html>
